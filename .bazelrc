@@ -24,3 +24,9 @@ build --host_copt=-Wno-unused-function --host_cxxopt="-std=c++17"
 # TODO: migrate all dependencies from WORKSPACE to MODULE.bazel
 # https://github.com/protocolbuffers/protobuf/issues/14313
 common --noenable_bzlmod
+build --repo\_env=CC=/usr/bin/gcc
+build --repo\_env=CXX=/usr/bin/g++
+build --cxxopt="-include"
+build --cxxopt="cstdint"
+build --copt=-Wno-error=deprecated-builtins 
+build --host\_copt=-Wno-error=deprecated-builtins

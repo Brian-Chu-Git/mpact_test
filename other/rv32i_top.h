@@ -32,8 +32,8 @@
 #include "riscv/riscv_action_point.h"
 #include "riscv/riscv_breakpoint.h"
 #include "riscv/riscv_register.h"
-#include "riscv_full_decoder/solution/riscv32_decoder.h"
-#include "riscv_isa_decoder/solution/riscv32i_enums.h"
+#include "riscv_full_decoder/riscv32_decoder.h"
+#include "riscv_isa_decoder/riscv32i_enums.h"
 
 namespace mpact {
 namespace sim {

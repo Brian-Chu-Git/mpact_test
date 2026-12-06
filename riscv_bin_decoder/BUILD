@@ -27,6 +27,6 @@ mpact_bin_fmt_decoder(
     decoder_name = "RiscV32I",
     includes = [],
     deps = [
-        "//riscv_isa_decoder/solution:riscv32i_isa",
+        "//riscv_isa_decoder:riscv32i_isa",
     ],
 )

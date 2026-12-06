@@ -55,8 +55,8 @@ cc_library(
     ],
     deps = [
         ":riscv_simple_state",
-        "//riscv_full_decoder/solution:riscv32i_decoder",
-        "//riscv_isa_decoder/solution:riscv32i_isa",
+        "//riscv_full_decoder:riscv32i_decoder",
+        "//riscv_isa_decoder:riscv32i_isa",
         "@com_google_absl//absl/functional:bind_front",
         "@com_google_absl//absl/status",
         "@com_google_absl//absl/status:statusor",
