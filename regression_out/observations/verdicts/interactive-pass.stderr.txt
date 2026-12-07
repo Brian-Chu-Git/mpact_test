@@ -1,0 +1,6 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1796602966.252548    7650 riscv_simple_state.cc:123] EBreak called without handler at address: 800001a4
+E0000 00:00:1796602966.252622    7650 riscv_simple_state.cc:124] Treating as nop
+E0000 00:00:1796602966.252653    7650 riscv_simple_state.cc:123] EBreak called without handler at address: 800001a8
+E0000 00:00:1796602966.252666    7650 riscv_simple_state.cc:124] Treating as nop
+Guest exit status: 0

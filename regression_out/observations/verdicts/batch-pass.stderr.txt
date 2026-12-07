@@ -1,0 +1,8 @@
+Starting simulation
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1796602966.240586    7648 riscv_simple_state.cc:123] EBreak called without handler at address: 800001a4
+E0000 00:00:1796602966.240650    7648 riscv_simple_state.cc:124] Treating as nop
+E0000 00:00:1796602966.240662    7648 riscv_simple_state.cc:123] EBreak called without handler at address: 800001a8
+E0000 00:00:1796602966.240673    7648 riscv_simple_state.cc:124] Treating as nop
+Simulation done
+Guest exit status: 0

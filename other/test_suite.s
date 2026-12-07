@@ -6,6 +6,7 @@ _start:
     # 1. Upper Immediate Instructions (2 instructions)
     # -------------------------------------------------------------
     lui x1, 0x12345         # LUI: x1 (ra) = 0x12345000
+auipc_pc:
     auipc x2, 0x0           # AUIPC: x2 (sp) = current PC (0x80000004)
 
     # -------------------------------------------------------------
@@ -52,6 +53,42 @@ _start:
     # -------------------------------------------------------------
     # 5. Control Transfer: Jumps (2) & Branches (6)
     # -------------------------------------------------------------
+    # Use x31 as the comparison scratch register. Keep the independent expected
+    # values outside the computations being tested.
+    .macro check_result reg, expected
+        li x31, \expected
+        bne \reg, x31, test_failed
+    .endm
+    check_result x1, 0x12345000
+    la x31, auipc_pc
+    bne x2, x31, test_failed
+    check_result x5, 10
+    check_result x6, -5
+    check_result x7, 1
+    check_result x8, 0
+    check_result x9, 245
+    check_result x10, 250
+    check_result x11, 10
+    check_result x12, 40
+    check_result x13, 5
+    check_result x14, -3
+    check_result x15, 5
+    check_result x16, 15
+    check_result x17, 320
+    check_result x18, 1
+    check_result x19, 0
+    check_result x20, -15
+    check_result x21, 0
+    check_result x22, -1
+    check_result x23, -5
+    check_result x24, 10
+    check_result x25, 0x80010000
+    check_result x26, 10
+    check_result x27, -5
+    check_result x28, 65531
+    check_result x29, -11
+    check_result x30, 245
+
     jal x1, test_branches   # JAL: Jump to test_branches, x1 = return address
 
 test_jalr_target:
@@ -59,27 +96,27 @@ test_jalr_target:
 
 test_branches:
     beq x5, x5, b_bne       # BEQ: 10 == 10 -> branch taken
-    ebreak                  # Fail sentinel
+    j test_failed
 
 b_bne:
     bne x5, x6, b_blt       # BNE: 10 != -5 -> branch taken
-    ebreak
+    j test_failed
 
 b_blt:
     blt x6, x5, b_bge       # BLT: -5 < 10 -> branch taken
-    ebreak
+    j test_failed
 
 b_bge:
     bge x5, x6, b_bltu      # BGE: 10 >= -5 -> branch taken
-    ebreak
+    j test_failed
 
 b_bltu:
     bltu x5, x6, b_bgeu     # BLTU: 10 < 0xFFFFFFFB -> branch taken
-    ebreak
+    j test_failed
 
 b_bgeu:
     bgeu x6, x5, branch_done # BGEU: 0xFFFFFFFB >= 10 -> branch taken
-    ebreak
+    j test_failed
 
 branch_done:
     jal x1, test_jalr_target # Jump to target, which returns immediately
@@ -89,21 +126,35 @@ branch_done:
     # -------------------------------------------------------------
     fence                   # FENCE: Memory fence barrier
     ecall                   # ECALL: Environment call
-    ebreak                  # EBREAK: Stop simulation cleanly
+    ebreak                  # Exercise EBREAK before reporting the test verdict.
 
 exit_success:
     li t0, 1                # HTIF exit code 0 -> (0 << 1) | 1 = 1
+    j signal_exit
+test_failed:
+    li t0, 3                # HTIF exit code 1 -> (1 << 1) | 1 = 3
+signal_exit:
     la t1, tohost
-    sw t0, 0(t1)            # Signal simulator to stop cleanly
+    sw zero, 4(t1)
+    sw t0, 0(t1)
+    la t1, tohost_ready
+    li t0, 1
+    sb t0, 0(t1)            # Notify the simulator after writing the payload.
 1:
-    jal x0, 1b              # Spin until simulator intercepts tohost write
+    j 1b
 
 .section .tohost, "aw", @progbits
 .align 6
 .global tohost
 tohost:
     .dword 0
+.global tohost_ready
+tohost_ready:
+    .byte 0
 .align 6
 .global fromhost
 fromhost:
     .dword 0
+.global fromhost_ready
+fromhost_ready:
+    .byte 0

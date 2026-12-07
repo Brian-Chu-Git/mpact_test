@@ -1,0 +1,30 @@
+{
+  "batch-pass": {
+    "process_exit": 0,
+    "guest_exit": 0
+  },
+  "interactive-pass": {
+    "process_exit": 0,
+    "guest_exit": 0
+  },
+  "changed-add": {
+    "process_exit": 1,
+    "guest_exit": 1
+  },
+  "batch-fail": {
+    "process_exit": 1,
+    "guest_exit": 1
+  },
+  "branch-fallthrough": {
+    "process_exit": 1,
+    "guest_exit": 1
+  },
+  "jalr-immediate": {
+    "process_exit": 0,
+    "guest_exit": null
+  },
+  "sys-exit-seven": {
+    "process_exit": 7,
+    "guest_exit": 7
+  }
+}

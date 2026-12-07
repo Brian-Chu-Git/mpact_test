@@ -17,6 +17,7 @@
 #include <algorithm>
 #include <cstdint>
 #include <cstring>
+#include <iostream>
 #include <string>
 #include <thread>
 
@@ -254,12 +255,9 @@ absl::Status RV32ITop::Run() {
 }
 
 absl::Status RV32ITop::Wait() {
-  // If the simulator isn't running, then just return.
-  if (run_status_ != RunStatus::kRunning) {
-    delete run_halted_;
-    run_halted_ = nullptr;
-    return absl::OkStatus();
-  }
+  // A short guest may halt before Wait() is called. Its thread must still
+  // finish publishing the notification before we release it.
+  if (run_halted_ == nullptr) return absl::OkStatus();
 
   // Wait for the simulator to finish - i.e., notification on run_halted_
   run_halted_->WaitForNotification();
@@ -477,8 +475,24 @@ absl::Status RV32ITop::SetUpSemiHosting(const SemiHostAddresses &magic) {
   watcher_ = new util::MemoryWatcher(memory_);
   rv32_semihost_ = new RiscV32HtifSemiHost(
       watcher_, memory_, magic,
-      [this]() { RequestHalt(HaltReason::kSemihostHaltRequest, nullptr); },
-      [this](std::string) {
+      [this, tohost = magic.tohost]() {
+        auto *data = db_factory_.Allocate<uint64_t>(1);
+        memory_->Load(tohost, data, nullptr, nullptr);
+        const uint64_t payload = data->Get<uint64_t>(0);
+        if (payload & 1) {
+          guest_exit_code_ = payload >> 1;
+        } else {
+          // For sys_exit the payload points to a syscall block. Its second
+          // 64-bit word holds the exit code supplied by the guest.
+          memory_->Load(payload + sizeof(uint64_t), data, nullptr, nullptr);
+          guest_exit_code_ = data->Get<uint64_t>(0);
+        }
+        data->DecRef();
+        RequestHalt(HaltReason::kSemihostHaltRequest, nullptr);
+      },
+      [this](std::string message) {
+        std::cerr << "Semihosting error: " << message << '\n';
+        guest_exit_code_ = 1;
         RequestHalt(HaltReason::kSemihostHaltRequest, nullptr);
       });
   state_->set_memory(watcher_);

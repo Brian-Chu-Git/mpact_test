@@ -1,0 +1,7 @@
+step 39
+reg get pc
+reg set x1 0x800000b9
+reg get x1
+step 1
+reg get pc
+quit

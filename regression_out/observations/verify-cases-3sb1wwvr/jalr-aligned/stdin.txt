@@ -1,0 +1,6 @@
+step 39
+reg get pc
+reg get x1
+step 1
+reg get pc
+quit

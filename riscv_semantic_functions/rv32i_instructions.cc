@@ -172,7 +172,7 @@ void RV32IJal(Instruction *instruction) {
 void RV32IJalr(Instruction *instruction) {
   uint32_t reg_base = instruction->Source(0)->AsUint32(0);
   uint32_t offset = instruction->Source(1)->AsUint32(0);
-  uint32_t target = offset + reg_base;
+  uint32_t target = (offset + reg_base) & ~uint32_t{1};
   uint32_t return_address = instruction->address() + instruction->size();
   auto *db = instruction->Destination(0)->AllocateDataBuffer();
   db->Set<uint32_t>(0, target);

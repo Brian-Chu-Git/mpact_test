@@ -1,0 +1,9 @@
+step 20
+reg get x15
+reg set x15 6
+reg get x15
+run
+reg get x15
+mem get tohost x32
+mem get tohost_ready x8
+quit

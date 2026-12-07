@@ -1,0 +1,4 @@
+run
+mem get tohost x32
+mem get tohost_ready x8
+quit

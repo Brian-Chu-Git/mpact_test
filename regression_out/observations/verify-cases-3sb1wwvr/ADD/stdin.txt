@@ -1,0 +1,9 @@
+reg get pc
+step 3
+reg get pc
+reg get x26
+reg get x28
+step 1
+reg get pc
+reg get x20
+quit

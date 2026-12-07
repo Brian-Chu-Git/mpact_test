@@ -1,0 +1,181 @@
+name: "RV32I"
+statistics {
+  name: "num_Add"
+  uint64_value: 1
+}
+statistics {
+  name: "num_Addi"
+  uint64_value: 18
+}
+statistics {
+  name: "num_And"
+  uint64_value: 1
+}
+statistics {
+  name: "num_Andi"
+  uint64_value: 1
+}
+statistics {
+  name: "num_Auipc"
+  uint64_value: 4
+}
+statistics {
+  name: "num_Beq"
+  uint64_value: 0
+}
+statistics {
+  name: "num_Bge"
+  uint64_value: 0
+}
+statistics {
+  name: "num_Bgeu"
+  uint64_value: 0
+}
+statistics {
+  name: "num_Blt"
+  uint64_value: 0
+}
+statistics {
+  name: "num_Bltu"
+  uint64_value: 0
+}
+statistics {
+  name: "num_Bne"
+  uint64_value: 13
+}
+statistics {
+  name: "num_Csrs"
+  uint64_value: 0
+}
+statistics {
+  name: "num_CsrsNw"
+  uint64_value: 0
+}
+statistics {
+  name: "num_CsrwNr"
+  uint64_value: 0
+}
+statistics {
+  name: "num_Ebreak"
+  uint64_value: 0
+}
+statistics {
+  name: "num_Ecall"
+  uint64_value: 0
+}
+statistics {
+  name: "num_Fence"
+  uint64_value: 0
+}
+statistics {
+  name: "num_Jal"
+  uint64_value: 0
+}
+statistics {
+  name: "num_Jalr"
+  uint64_value: 0
+}
+statistics {
+  name: "num_Lb"
+  uint64_value: 1
+}
+statistics {
+  name: "num_Lbu"
+  uint64_value: 1
+}
+statistics {
+  name: "num_Lh"
+  uint64_value: 1
+}
+statistics {
+  name: "num_Lhu"
+  uint64_value: 1
+}
+statistics {
+  name: "num_Lui"
+  uint64_value: 3
+}
+statistics {
+  name: "num_Lw"
+  uint64_value: 1
+}
+statistics {
+  name: "num_Or"
+  uint64_value: 1
+}
+statistics {
+  name: "num_Ori"
+  uint64_value: 1
+}
+statistics {
+  name: "num_Sb"
+  uint64_value: 2
+}
+statistics {
+  name: "num_Sh"
+  uint64_value: 1
+}
+statistics {
+  name: "num_Sll"
+  uint64_value: 1
+}
+statistics {
+  name: "num_Slli"
+  uint64_value: 1
+}
+statistics {
+  name: "num_Slt"
+  uint64_value: 1
+}
+statistics {
+  name: "num_Slti"
+  uint64_value: 1
+}
+statistics {
+  name: "num_Sltiu"
+  uint64_value: 1
+}
+statistics {
+  name: "num_Sltu"
+  uint64_value: 1
+}
+statistics {
+  name: "num_Sra"
+  uint64_value: 1
+}
+statistics {
+  name: "num_Srai"
+  uint64_value: 1
+}
+statistics {
+  name: "num_Srl"
+  uint64_value: 1
+}
+statistics {
+  name: "num_Srli"
+  uint64_value: 1
+}
+statistics {
+  name: "num_Sub"
+  uint64_value: 1
+}
+statistics {
+  name: "num_Sw"
+  uint64_value: 3
+}
+statistics {
+  name: "num_Xor"
+  uint64_value: 1
+}
+statistics {
+  name: "num_Xori"
+  uint64_value: 1
+}
+statistics {
+  name: "num_instructions"
+  uint64_value: 67
+}
+statistics {
+  name: "num_none"
+  uint64_value: 0
+}

@@ -14,6 +14,7 @@
 
 #include <signal.h>
 
+#include <cstdlib>
 #include <functional>
 #include <iostream>
 #include <memory>
@@ -140,11 +141,13 @@ int main(int argc, char **argv) {
     auto run_status = rv32i_top.Run();
     if (!run_status.ok()) {
       std::cerr << run_status.message() << std::endl;
+      return EXIT_FAILURE;
     }
 
     auto wait_status = rv32i_top.Wait();
     if (!wait_status.ok()) {
       std::cerr << wait_status.message() << std::endl;
+      return EXIT_FAILURE;
     }
 
     std::cerr << "Simulation done\n";
@@ -170,4 +173,14 @@ int main(int argc, char **argv) {
     proto_file.close();
   }
 
+  const auto exit_code = rv32i_top.guest_exit_code();
+  if (exit_code.has_value()) {
+    std::cerr << "Guest exit status: " << *exit_code << '\n';
+    return *exit_code <= 255 ? static_cast<int>(*exit_code) : EXIT_FAILURE;
+  }
+  if (!interactive) {
+    std::cerr << "Simulation stopped without a guest exit status\n";
+    return EXIT_FAILURE;
+  }
+  return EXIT_SUCCESS;
 }

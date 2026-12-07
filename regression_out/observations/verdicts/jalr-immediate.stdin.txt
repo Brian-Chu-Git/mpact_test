@@ -1,0 +1,7 @@
+step 2
+reg get pc
+reg get x6
+step 1
+reg get pc
+reg get x5
+quit

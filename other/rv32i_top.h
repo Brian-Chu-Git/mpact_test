@@ -17,6 +17,8 @@
 #ifndef MPACT_SIM_CODELABS_OTHER_RV32I_TOP_H_
 #define MPACT_SIM_CODELABS_OTHER_RV32I_TOP_H_
 
+#include <cstdint>
+#include <optional>
 #include <string>
 
 #include "absl/status/status.h"
@@ -87,6 +89,7 @@ class RV32ITop : public generic::Component, public generic::CoreDebugInterface {
 
   // Set up semihosting with the given magic addresses.
   absl::Status SetUpSemiHosting(const SemiHostAddresses &magic);
+  std::optional<uint64_t> guest_exit_code() const { return guest_exit_code_; }
 
   // Accessors.
   RiscVState *state() const { return state_; }
@@ -109,6 +112,7 @@ class RV32ITop : public generic::Component, public generic::CoreDebugInterface {
   RiscVState *state_;
   // Semihosting class.
   RiscV32HtifSemiHost *rv32_semihost_ = nullptr;
+  std::optional<uint64_t> guest_exit_code_;
   // Action point manager.
   RiscVActionPointManager *rv_ap_manager_ = nullptr;
   // Breakpoint manager.
